@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- NuGet package metadata -->
+  <PropertyGroup>
+    <PackageId>Our.Umbraco.Jupix</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>brighty28</Authors>
+    <Company>brighty28</Company>
+    <Product>Our.Umbraco.Jupix</Product>
+    <Title>JUPIX Property Feed for Umbraco</Title>
+    <Description>
+      Umbraco package that integrates the JUPIX estate agency CRM property feed with Umbraco.
+      Polls the feed on a schedule, caches listings locally, and exposes strongly-typed
+      property models to Razor views, controllers, and headless consumers.
+    </Description>
+    <PackageTags>umbraco umbraco-marketplace umbraco-package jupix property real-estate estate-agent property-feed</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/brighty28/umbraco-jupix-plugin</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/brighty28/umbraco-jupix-plugin</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Copyright>Copyright (c) 2026 brighty28</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="13.0.0" />
+    <PackageReference Include="Umbraco.Cms.Web.BackOffice" Version="13.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

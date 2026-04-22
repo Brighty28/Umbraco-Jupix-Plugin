@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore Our.Umbraco.Jupix.sln
+
+      - name: Build
+        run: dotnet build Our.Umbraco.Jupix.sln -c Release --no-restore
+
+      - name: Pack
+        run: dotnet pack src/Our.Umbraco.Jupix/Our.Umbraco.Jupix.csproj -c Release --no-build -o artifacts
+
+      - name: Upload NuGet artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts/*.nupkg
